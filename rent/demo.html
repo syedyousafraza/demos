@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent Tracker — Demo</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #f4f6f8; color: #1c2530; line-height: 1.5; }
+  header { background: #123f2e; color: #fff; padding: 20px 24px; }
+  header h1 { margin: 0; font-size: 1.5rem; }
+  header p { margin: 4px 0 0; opacity: .85; }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+  section { background: #fff; border: 1px solid #dde3e8; border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+  h2 { margin-top: 0; font-size: 1.2rem; }
+  h3 { margin: 18px 0 8px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .card { background: #f4f6f8; border-radius: 8px; padding: 12px; }
+  .card-label { font-size: .85rem; color: #5a6b7a; }
+  .card-value { font-size: 1.25rem; font-weight: 700; }
+  .good { color: #1a7a3a; } .bad { color: #b3261e; } .muted { color: #5a6b7a; font-size: .9rem; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e5eaee; vertical-align: top; }
+  th { color: #5a6b7a; font-size: .85rem; }
+  form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 10px; }
+  label { display: flex; flex-direction: column; font-size: .85rem; color: #5a6b7a; gap: 4px; }
+  input, select { padding: 9px 10px; border: 1px solid #c4ced6; border-radius: 6px; font-size: 1rem; min-width: 140px; background: #fff; color: #1c2530; }
+  button { background: #123f2e; color: #fff; border: none; border-radius: 6px; padding: 10px 16px; font-size: 1rem; cursor: pointer; }
+  button:hover { background: #1a5a42; }
+  button.secondary { background: #e8edf0; color: #1c2530; }
+  button.link { background: none; color: #b3261e; padding: 2px 4px; font-size: .9rem; }
+  .month-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .month-nav h2 { margin: 0; }
+  .item { padding: 8px 0; border-bottom: 1px solid #eef1f3; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
+  #print-area { display: none; }
+  @media print {
+    body { background: #fff; }
+    body.printing header, body.printing main { display: none; }
+    body.printing #print-area { display: block; padding: 20px; color: #000; }
+    #print-area table { width: 100%; border-collapse: collapse; }
+    #print-area th, #print-area td { border: 1px solid #999; padding: 6px; }
+  }
+</style>
+</head>
+<body>
+<div style="background:#111;color:#fff;text-align:center;padding:10px 14px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;">This is the free demo of <strong>Rent Tracker for Small Landlords</strong>. The full version is $39, yours forever — <a href="https://shahyousaf0.gumroad.com/l/ndbhcu" style="color:#ffd166;font-weight:700;">Get it on Gumroad &rarr;</a></div>
+<div style="background:#b7791f;color:#fff;text-align:center;padding:8px;font-weight:600">DEMO — preloaded with 2 sample tenants. Your data is separate; nothing here is saved to the paid app. <button type="button" onclick="RT.resetDemo()" style="margin-left:10px;background:#fff;color:#7a5200;padding:4px 10px">Reset demo data</button></div><header>
+  <h1>Rent Tracker for Small Landlords</h1>
+  <p>Know exactly who has paid, who is late, and who owes what — in under a minute a month.</p>
+</header>
+<main>
+  <section id="dashboard-section">
+    <div id="dashboard"></div>
+  </section>
+
+  <section>
+    <h2>Record a rent payment</h2>
+    <form onsubmit="event.preventDefault(); RT.addPayment();">
+      <label>Tenant <select id="pay-tenant"></select></label>
+      <label>Date <input type="date" id="pay-date"></label>
+      <label>Amount <input type="number" id="pay-amount" min="0" step="0.01" placeholder="500.00"></label>
+      <label>Method <select id="pay-method"><option value="bank">Bank</option><option value="cash">Cash</option><option value="transfer">Transfer</option></select></label>
+      <label>Note <input type="text" id="pay-note" placeholder="e.g. December rent"></label>
+      <button type="submit">Log payment</button>
+      <button type="button" class="secondary" onclick="RT.receipt()">Print receipt for last payment</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Properties &amp; units</h2>
+    <div id="properties-list"></div>
+    <form onsubmit="event.preventDefault(); RT.addProperty();">
+      <label>Property name <input type="text" id="prop-name" placeholder="12 Maple Street"></label>
+      <label>Address <input type="text" id="prop-address" placeholder="Street, town"></label>
+      <button type="submit">Add property</button>
+    </form>
+    <form onsubmit="event.preventDefault(); RT.addUnit();">
+      <label>Property <select id="unit-property"></select></label>
+      <label>Unit label <input type="text" id="unit-label" placeholder="Flat 1"></label>
+      <button type="submit">Add unit</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Tenants</h2>
+    <div id="tenants-list"></div>
+    <form onsubmit="event.preventDefault(); RT.addTenant();">
+      <label>Name <input type="text" id="tenant-name" placeholder="Tenant name"></label>
+      <label>Unit <select id="tenant-unit"></select></label>
+      <label>Monthly rent <input type="number" id="tenant-rent" min="0" step="0.01" placeholder="500.00"></label>
+      <label>Due day of month <input type="number" id="tenant-dueday" min="1" max="31" value="1"></label>
+      <label>Contact <input type="text" id="tenant-contact" placeholder="Phone / email"></label>
+      <label>Moved in <input type="date" id="tenant-movein"></label>
+      <button type="submit">Add tenant</button>
+    </form>
+    <p class="muted" id="limit-note"></p>
+  </section>
+
+  <section>
+    <h2>Per-tenant ledger</h2>
+    <div id="ledger"></div>
+    <div class="toolbar">
+      <button type="button" onclick="RT.exportCSV()">Export full ledger (CSV)</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Settings</h2>
+    <form onsubmit="event.preventDefault(); RT.saveSettings();">
+      <label>Your name (on receipts) <input type="text" id="set-landlord" placeholder="Your name"></label>
+      <label>Currency <select id="set-currency"><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option><option value="PKR">PKR (Rs)</option><option value="EUR">EUR (€)</option></select></label>
+      <label>Grace period (days) <input type="number" id="set-grace" min="0" value="5"></label>
+      <label>Late fee type <select id="set-feetype"><option value="fixed">Fixed amount</option><option value="percent">% of rent</option></select></label>
+      <label>Late fee value <input type="number" id="set-feevalue" min="0" step="0.01" value="25"></label>
+      <button type="submit">Save settings</button>
+    </form>
+    <p class="muted">Grace period: days after the due date before a late fee applies. Late fee: a fixed amount, or a percentage of the monthly rent.</p>
+    <div class="toolbar">
+      <button type="button" class="secondary" onclick="RT.wipe()">Delete all data</button>
+    </div>
+    <p class="muted">Your data never leaves this device. It is stored only in this browser (localStorage). Open this file again any time — no account, no internet needed. Keep a copy of the file and export a CSV regularly as a backup.</p>
+  </section>
+</main>
+<div id="print-area"></div>
+<script>window.RENT_TRACKER_DEMO = true;</script>
+<script src="app.js"></script>
+</body>
+</html>

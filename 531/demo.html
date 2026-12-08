@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5/3/1 Strength Program Tracker</title>
+<style>
+  :root {
+    --ink: #1c1c1e;
+    --muted: #6b7280;
+    --accent: #b91c1c;
+    --accent-dark: #7f1d1d;
+    --line: #e5e7eb;
+    --bg: #fafafa;
+    --card: #ffffff;
+    --ok: #166534;
+    --warn: #92400e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 16px 64px;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.5;
+  }
+  header { max-width: 860px; margin: 0 auto; padding: 28px 0 8px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.5px; }
+  h1 .bar { color: var(--accent); }
+  .tagline { color: var(--muted); margin: 0 0 16px; font-size: 16px; }
+  .demo-banner {
+    background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px;
+    padding: 10px 14px; margin: 0 0 16px; font-size: 14px;
+  }
+  main { max-width: 860px; margin: 0 auto; }
+  section.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; margin-bottom: 18px;
+  }
+  h2 { font-size: 19px; margin: 0 0 6px; }
+  h3 { font-size: 16px; margin: 18px 0 8px; }
+  .hint { color: var(--muted); font-size: 14px; margin: 4px 0 10px; }
+  .ok { color: var(--ok); }
+  .warn { color: var(--warn); }
+  .error { color: var(--accent); font-size: 14px; min-height: 20px; margin: 6px 0 0; }
+  .tm { color: var(--muted); font-weight: normal; font-size: 13px; }
+
+  .orm-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin: 12px 0;
+  }
+  label.field { display: block; font-size: 14px; font-weight: 600; }
+  label.field span { display: block; margin-bottom: 4px; }
+  input[type="number"], input[type="date"], select {
+    width: 100%; padding: 9px 10px; font-size: 16px;
+    border: 1px solid #d1d5db; border-radius: 6px; background: #fff; color: var(--ink);
+  }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .btn {
+    display: inline-block; padding: 10px 18px; font-size: 15px; font-weight: 600;
+    border-radius: 6px; border: 1px solid var(--accent); cursor: pointer;
+    background: var(--accent); color: #fff; margin: 6px 8px 0 0;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.secondary { background: #fff; color: var(--ink); border-color: #d1d5db; }
+  .btn.secondary:hover { background: #f3f4f6; }
+  .btn.small { padding: 6px 12px; font-size: 14px; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .toolbar select { width: auto; }
+
+  table.cycle-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 15px; }
+  table.cycle-table th, table.cycle-table td {
+    border: 1px solid var(--line); padding: 8px 10px; text-align: left;
+  }
+  table.cycle-table th { background: #f3f4f6; font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+  tr.current-week td { background: #fef2f2; }
+  .set-btn {
+    background: none; border: none; padding: 2px 0; font: inherit; cursor: pointer;
+    color: var(--ink); text-align: left;
+  }
+  .set-btn:hover { color: var(--accent); text-decoration: underline; }
+
+  .plate-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .plate-row .field { flex: 1 1 160px; }
+  #plate-result { margin-top: 12px; font-size: 15px; }
+
+  .pr-grid { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .pr-grid .field { flex: 1 1 140px; }
+
+  footer { max-width: 860px; margin: 24px auto 0; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); }
+
+  /* ---------- Print: only the current week's sheet ---------- */
+  @media print {
+    body { background: #fff; padding: 0; }
+    header, .no-print, footer { display: none !important; }
+    section.card { border: none; padding: 0; margin: 0; }
+    #week-sheet { display: block !important; }
+    #cycle-output, #plate-section, #pr-section, #setup-section { display: none !important; }
+    h2 { font-size: 20px; }
+    table.cycle-table { font-size: 14px; }
+    .print-title { display: block !important; font-size: 22px; margin-bottom: 4px; }
+    .print-meta { display: block !important; color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  }
+  .print-title, .print-meta { display: none; }
+</style>
+</head>
+<body data-demo="1">
+<div style="background:#111;color:#fff;text-align:center;padding:10px 14px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;">This is the free demo of <strong>5/3/1 Strength Program Tracker</strong>. The full version is $39, yours forever — <a href="https://shahyousaf0.gumroad.com/l/qhptte" style="color:#ffd166;font-weight:700;">Get it on Gumroad &rarr;</a></div>
+<header>
+  <h1><span class="bar">▮▮▮</span> 5/3/1 Strength Program Tracker</h1>
+  <p class="tagline">Your whole 4-week cycle, worked out to the kilo. Enter your maxes, lift, tick off the sets.</p>
+  <div class="demo-banner"><strong>Demo version</strong> — preloaded with a sample lifter (Squat 140 kg, Bench 100 kg, Deadlift 180 kg, Overhead Press 60 kg). Change the numbers, try the plate calculator, log a PR — everything works. This demo runs in your browser and saves nothing anywhere else.</div>
+</header>
+
+<main>
+  <!-- Setup -->
+  <section class="card" id="setup-section">
+    <h2>1 &middot; Your 1-rep maxes</h2>
+    <p class="hint">Your training max is 90% of each 1-rep max. Every working weight is rounded to the
+      nearest 2.5&nbsp;kg or 5&nbsp;lb, so the bar always loads with real plates.</p>
+    <div class="toolbar">
+      <label class="field" style="flex:0 0 auto">Units
+        <select id="unit-select">
+          <option value="kg">Kilograms (kg)</option>
+          <option value="lb">Pounds (lb)</option>
+        </select>
+      </label>
+      <span class="tm" id="cycle-label">Cycle 1</span>
+    </div>
+    <div class="orm-grid">
+      <label class="field"><span>Squat 1RM</span>
+        <input type="number" id="orm-squat" min="1" step="0.5" inputmode="decimal" value="140" placeholder="e.g. 140"></label>
+      <label class="field"><span>Bench press 1RM</span>
+        <input type="number" id="orm-bench" min="1" step="0.5" inputmode="decimal" value="100" placeholder="e.g. 100"></label>
+      <label class="field"><span>Deadlift 1RM</span>
+        <input type="number" id="orm-deadlift" min="1" step="0.5" inputmode="decimal" value="180" placeholder="e.g. 180"></label>
+      <label class="field"><span>Overhead press 1RM</span>
+        <input type="number" id="orm-ohp" min="1" step="0.5" inputmode="decimal" value="60" placeholder="e.g. 60"></label>
+    </div>
+    <p class="error" id="orm-error"></p>
+    <button class="btn" id="generate-btn" type="button">Generate my cycle</button>
+    <button class="btn secondary" id="next-cycle-btn" type="button">Start next cycle (+2.5 kg upper / +5 kg lower)</button>
+    <p class="hint">Everything is saved on this device automatically. No account, no internet needed.</p>
+  </section>
+
+  <!-- Current week sheet (printable) -->
+  <section class="card" id="week-section">
+    <h2 class="print-title">5/3/1 — Weekly Workout Sheet</h2>
+    <p class="print-meta">Tick each set off as you finish it. The top set is AMRAP — as many good reps as you can.</p>
+    <h2>2 &middot; This week&rsquo;s workout sheet</h2>
+    <div class="toolbar no-print">
+      <label class="field" style="flex:0 0 auto">Show week
+        <select id="week-select">
+          <option value="1">Week 1 — 5s</option>
+          <option value="2">Week 2 — 3s</option>
+          <option value="3">Week 3 — 5/3/1</option>
+          <option value="4">Week 4 — Deload</option>
+        </select>
+      </label>
+      <button class="btn secondary small" id="print-btn" type="button">Print this week</button>
+    </div>
+    <div id="week-sheet"></div>
+  </section>
+
+  <!-- Full cycle -->
+  <section class="card" id="cycle-section">
+    <h2>3 &middot; Your full 4-week cycle</h2>
+    <p class="hint">Week 1: 5/5/5+ at 65/75/85%. Week 2: 3/3/3+ at 70/80/90%.
+      Week 3: 5/3/1+ at 75/85/95%. Week 4: deload 5/5/5 at 40/50/60%.
+      A &ldquo;+&rdquo; means AMRAP — push the top set for as many good reps as you can.</p>
+    <div id="cycle-output"></div>
+  </section>
+
+  <!-- Plate calculator -->
+  <section class="card" id="plate-section">
+    <h2>4 &middot; Plate calculator</h2>
+    <p class="hint">Type the weight on the bar and see exactly which plates go on each side.
+      Assumes a standard pair of each plate.</p>
+    <div class="plate-row">
+      <label class="field"><span>Target weight</span>
+        <input type="number" id="plate-target" min="1" step="0.5" inputmode="decimal" value="100" placeholder="e.g. 100"></label>
+      <label class="field"><span>Bar weight</span>
+        <input type="number" id="bar-weight" min="1" step="0.5" inputmode="decimal" value="20"></label>
+      <button class="btn secondary" id="plate-calc-btn" type="button">Work out the plates</button>
+    </div>
+    <div id="plate-result"><p class="hint">Enter a target weight to see the plates.</p></div>
+  </section>
+
+  <!-- PR tracker -->
+  <section class="card" id="pr-section">
+    <h2>5 &middot; Personal records</h2>
+    <p class="hint">Log your best lift after a top set. Your best per lift is kept here, saved on this device.</p>
+    <div class="pr-grid">
+      <label class="field"><span>Lift</span>
+        <select id="pr-lift">
+          <option value="squat">Squat</option>
+          <option value="bench">Bench Press</option>
+          <option value="deadlift">Deadlift</option>
+          <option value="ohp">Overhead Press</option>
+        </select></label>
+      <label class="field"><span>Weight lifted</span>
+        <input type="number" id="pr-weight" min="1" step="0.5" inputmode="decimal" placeholder="e.g. 142.5"></label>
+      <label class="field"><span>Date</span>
+        <input type="date" id="pr-date"></label>
+      <button class="btn secondary" id="pr-add-btn" type="button">Log PR</button>
+    </div>
+    <p class="error" id="pr-error"></p>
+    <div id="pr-list" style="margin-top:12px"></div>
+  </section>
+
+  <div class="no-print" style="text-align:right">
+    <button class="btn secondary small" id="reset-btn" type="button">Clear all saved data</button>
+  </div>
+</main>
+
+<footer>
+  <p>5/3/1 Strength Program Tracker. Works fully offline — save this file and open it in any browser.
+    Your data never leaves your device. The 5/3/1 percentages and structure are the standard published
+    programme layout; this tracker is an independent tool and is not affiliated with or endorsed by
+    Jim Wendler.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Prompt Pack — Free Sample (6 prompts) | Yousaf Shah</title>
+<meta name="description" content="Six free QA prompts from the QA Prompt Pack — one from each group: test cases, bug reports, test planning, API testing, Playwright automation and exploratory testing. Copy one into ChatGPT or Claude and use it today.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #fafafa; line-height: 1.55; }
+  header { background: #111; color: #fff; padding: 28px 20px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0 auto; max-width: 620px; opacity: .88; }
+  main { max-width: 780px; margin: 0 auto; padding: 24px 16px 64px; }
+  .buybar { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 10px; padding: 14px 18px; margin-bottom: 24px; }
+  .buybar a { color: #7c2d12; font-weight: 700; }
+  h2 { font-size: 20px; margin: 28px 0 4px; }
+  h2 + p em { color: #555; }
+  pre { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px; white-space: pre-wrap; word-wrap: break-word; font-size: 14px; line-height: 1.5; }
+  .back { display: inline-block; margin-top: 8px; color: #555; }
+</style>
+</head>
+<body>
+<header>
+  <h1>QA Prompt Pack — Free Sample (6 prompts)</h1>
+  <p>Try before you buy. These are 6 of the 50 prompts from the full QA Prompt Pack — one from each group, exactly as they appear in the paid pack. If one of these saves you an afternoon, the full pack will save you a week.</p>
+</header>
+<main>
+  <div class="buybar"><strong>Full pack ($19, one-time):</strong> 50 copy-paste prompts for ChatGPT &amp; Claude — test cases, bug reports, test planning, API testing, Playwright automation, and exploratory testing. PDF + Markdown. <a href="https://shahyousaf0.gumroad.com/l/qa-prompt-pack">Get all 50 on Gumroad &rarr;</a></div>
+  <p><strong>How to use a prompt:</strong> copy it into ChatGPT or Claude, replace the placeholders in square brackets with your real text, and review the output before you use it. Never paste production passwords, real customer data, or API keys into a public AI chat.</p>
+
+  <h2>1. Test Case Writing — Turn a requirement into test cases</h2>
+  <p><em>Use it when: you have a written requirement or spec and need a first set of test cases fast.</em></p>
+  <pre>Act as a senior QA engineer. I will give you a software requirement. Write a set of test cases for it.
+
+Requirement:
+[paste the requirement here]
+
+Application: [app name and what it does, e.g. an e-commerce checkout]
+
+For each test case, give: ID, title, preconditions, test steps, test data, and expected result. Include positive cases, negative cases, and at least 3 edge cases. Number the cases TC-01, TC-02, and so on. Do not invent features that are not in the requirement — if something is unclear, list it under "Questions for the product owner" at the end.</pre>
+
+  <h2>2. Bug Reports — Write a clear bug report</h2>
+  <p><em>Use it when: you found a bug and need to write it up so a developer can fix it without asking you questions.</em></p>
+  <pre>Act as a senior QA engineer. Turn my rough notes into a clean, professional bug report.
+
+My notes:
+[paste your rough notes — what you did, what happened, what you expected]
+
+Application and version: [app name, version or build number]
+Environment: [browser and version, or device and OS, e.g. "Chrome 120 on Windows 11"]
+
+Write the bug report with these sections: Title (short, specific, and searchable — include the feature and the failure), Environment, Steps to reproduce (numbered, starting from a clean state), Expected result, Actual result, Severity (Critical / High / Medium / Low) with one line explaining why, and Attachments needed (screenshot, video, console log, network log — list only the ones that matter for this bug). Keep the language factual. Do not guess the cause — if you have a hint, put it under "Possible cause (unconfirmed)".</pre>
+
+  <h2>3. Test Planning — Test plan outline</h2>
+  <p><em>Use it when: you need a test plan for a feature or release and don't want to start from a blank page.</em></p>
+  <pre>Act as a QA lead. Write a test plan outline for this:
+
+Feature or release: [name and short description]
+Release date or deadline: [date, or "not set yet"]
+Team size: [e.g. "2 testers, 4 developers"]
+Scope: [what is included and what is not]
+
+Give me a practical test plan with these sections: Objective, Scope (in / out), Test approach (what types of testing and why), Test environment and data needed, Entry criteria (what must be true before testing starts), Exit criteria (what must be true before we can call testing done), Risks and assumptions, and Schedule (a simple week-by-week or day-by-day breakdown). Keep each section to 3 to 5 bullet points. Flag anything I have not provided as a question to answer before the plan is final.</pre>
+
+  <h2>4. API Testing — API test cases from an endpoint spec</h2>
+  <p><em>Use it when: you have an API endpoint and need test cases for it.</em></p>
+  <pre>Act as a QA engineer who tests APIs. Here is an endpoint:
+
+Endpoint: [method and URL, e.g. "POST /api/v1/orders"]
+Request body / parameters: [paste the spec or a sample request]
+Response: [paste the expected response, or describe it]
+
+Write test cases that cover: a valid request, missing required fields, invalid data types, invalid values, unauthorised access (no token), forbidden access (wrong role), a request to a non-existent resource ID, and duplicate submissions. For each case give: title, request (method, URL, headers, body), and expected status code and response. Also list 3 checks on the response format (for example: field names, data types, error message structure).</pre>
+
+  <h2>5. Automation — Playwright test script from steps</h2>
+  <p><em>Use it when: you have manual steps and want a first working Playwright script.</em></p>
+  <pre>Act as a test automation engineer who writes Playwright with TypeScript. Turn these manual test steps into a Playwright test:
+
+Test: [test title, e.g. "User can log in with valid credentials"]
+Steps:
+[paste the manual steps, e.g. "1. Go to the login page. 2. Enter email and password. 3. Click Login. 4. Check the dashboard loads."]
+
+Test data: [email, password, URLs — use test values, never real passwords]
+
+Write a complete, runnable Playwright test file: imports, a test block with a clear name, locators that use roles and labels where possible (getByRole, getByLabel) instead of fragile CSS selectors, and assertions that check what the user would see. Add a short comment above each major step. Do not use hard-coded waits (no waitForTimeout) — use Playwright's built-in waiting. If any step is ambiguous, note it as a comment in the code rather than guessing.</pre>
+
+  <h2>6. Exploratory &amp; Review — Exploratory testing charter</h2>
+  <p><em>Use it when: you have a time-boxed exploratory session and need a clear mission, not random clicking.</em></p>
+  <pre>Act as a QA engineer who runs exploratory testing sessions. Write me a test charter:
+
+Area to explore: [e.g. "the new search and filters on the product listing page"]
+Time available: [e.g. "60 minutes"]
+What has changed: [describe the change, or write "nothing specific — I want a general health check"]
+Risks: [what worries you, e.g. "filters were rebuilt from scratch"]
+
+Write the charter as: Mission (one sentence starting with "Explore… with the goal of…"), the areas to cover, the techniques to use (for example: try invalid inputs, use the back button, test with a slow connection), what to note down during the session (bugs, questions, ideas), and what "done" looks like at the end of the time box. Keep it to one page — a charter guides the session, it does not script it.</pre>
+
+  <div class="buybar"><strong>Get the other 44 prompts.</strong> The full pack has 50 prompts across the same 6 groups — 10 test-case prompts, 8 bug-report prompts, 8 test-planning prompts, 8 API-testing prompts, 8 automation prompts, and 8 exploratory/review prompts — as a PDF and a Markdown file you can copy from in one click. <a href="https://shahyousaf0.gumroad.com/l/qa-prompt-pack">QA Prompt Pack — $19, one-time &rarr;</a></div>
+  <p><em>Free sample — share freely. Written from 16 years of QA practice. Prompts draft and suggest; you stay in charge, and never paste production data into an AI chat.</em></p>
+  <a class="back" href="index.html">&larr; Back to all demos</a>
+</main>
+</body>
+</html>
