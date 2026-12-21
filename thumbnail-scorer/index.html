@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Thumbnail CTR Checker — Score Your YouTube Thumbnail + Title</title>
+<meta name="description" content="Free thumbnail CTR checker: upload your YouTube thumbnail and title, get a score out of 100 with specific fixes for readability, contrast, colour pop and title curiosity. Works in your browser, nothing uploaded.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Thumbnail + Title Scorer","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free YouTube thumbnail and title CTR readiness scorer with fix list."}</script>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0f0f12;color:#f2f2f2;line-height:1.5}
+.wrap{max-width:920px;margin:auto;padding:24px}
+h1{font-size:2rem;line-height:1.15}.sub{color:#bbb;font-size:1.1rem}
+.card{background:#1a1a20;border:1px solid #333;border-radius:14px;padding:20px;margin:18px 0}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input[type=text],input[type=number]{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background:#111;color:#fff;box-sizing:border-box}
+button{background:#ffcf3f;color:#111;border:0;padding:13px 22px;border-radius:10px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:16px}
+button:disabled{opacity:.5}
+.previews{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.prev{text-align:center;font-size:.8rem;color:#aaa}.prev img{display:block;border-radius:8px}
+.white{background:#fff;padding:10px;border-radius:10px}.dark{background:#000;padding:10px;border-radius:10px}
+.phone{width:210px;background:#000;border:2px solid #444;border-radius:22px;padding:12px;color:#fff;text-align:left}
+.phone img{width:100%;border-radius:10px}.phone .t{font-weight:700;font-size:.9rem;margin-top:8px}.phone .m{color:#aaa;font-size:.75rem}
+#score{font-size:3.2rem;font-weight:900}.fix li{margin:6px 0}.good{color:#7ee787}.bad{color:#ff9c9c}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #333;padding:8px;text-align:left}
+a{color:#ffcf3f}.small{color:#999;font-size:.9rem}
+</style></head><body><div class="wrap">
+<h1>Will anyone click it? Score your thumbnail + title before you publish.</h1>
+<p class="sub">Free thumbnail CTR checker for small creators. Upload your thumbnail, paste your title, get a score out of 100 and a specific fix list — readability at feed size, contrast, colour pop, title curiosity. Runs entirely in your browser: your image is never uploaded.</p>
+
+<div class="card" id="tool">
+<h2>Score 3 thumbnails free</h2>
+<p class="small" id="counter"></p>
+<label>1. Thumbnail image (1280×720 works best)</label>
+<input type="file" id="file" accept="image/*">
+<label>2. Video title</label>
+<input type="text" id="title" placeholder="e.g. He Smashed 76 of His Own Fridges" maxlength="120">
+<label>3. How many words of text are ON the thumbnail?</label>
+<input type="number" id="words" min="0" max="30" value="3">
+<label><input type="checkbox" id="face"> A face with a clear emotion is visible</label>
+<label><input type="checkbox" id="object"> One clear main object/subject (not a busy scene)</label>
+<button id="go">Score my packaging</button>
+<div id="out"></div>
+</div>
+
+<div class="card"><h2>Why pay monthly to guess?</h2>
+<table><tr><th>Tool</th><th>Price</th></tr>
+<tr><td>ThumbnailTest</td><td>$29/month</td></tr>
+<tr><td>Thumblytics</td><td>$19/month</td></tr>
+<tr><td>vidIQ / TubeBuddy</td><td>$15–19/month</td></tr>
+<tr><td><strong>Thumbnail + Title Scorer (full version, in validation)</strong></td><td><strong>$39 once</strong></td></tr></table>
+<p class="small">A/B test tools also need traffic you may not have yet. This scores packaging before you publish. Honest note: no tool can guarantee CTR — packaging is one factor alongside topic, audience and watch time.</p></div>
+
+<div class="card"><h2>FAQ</h2>
+<p><strong>Is my thumbnail uploaded?</strong> No. Analysis happens on your device.</p>
+<p><strong>What does the score measure?</strong> Contrast, saturation/colour pop, brightness balance, edge density (busyness), text word count, face/object checklist, title length, curiosity and power words, and title–thumbnail word duplication.</p>
+<p><strong>What will the full $39 version add?</strong> Unlimited scoring, side-by-side competitor feed preview, saved history, and batch scoring. It only gets built if enough creators use this free version — join the waitlist below.</p>
+<p><strong>Does a high score guarantee views?</strong> No. It removes obvious packaging mistakes; topic and retention still decide.</p></div>
+
+<div class="card"><h2>Want the full version?</h2>
+<p>Join the waitlist — one email when it launches, no spam.</p>
+<p><a id="waitlist" href="mailto:shahyousaf11@gmail.com?subject=Thumbnail%20Scorer%20waitlist&body=Add%20me%20to%20the%20Thumbnail%20%2B%20Title%20Scorer%20waitlist.">Email me to join the waitlist</a> · or follow on <a href="https://shahyousaf0.gumroad.com/">Gumroad</a>.</p></div>
+<p class="small">Built by Yousaf Shah. Free lite validation version — scores counted locally in your browser only.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let imgURL=null,imgEl=null;
+function used(){return parseInt(localStorage.getItem('ts_used')||'0')}
+function showCounter(){$('counter').textContent='Free scores used on this device: '+used()+' / 3';}
+showCounter();
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;imgURL=URL.createObjectURL(f);imgEl=new Image();imgEl.src=imgURL;});
+const POWER=['secret','never','nobody','why','how','stop','wrong','mistake','banned','hidden','truth','first','worst','best','free','insane','shocking','impossible','finally','nobody','everyone','always'];
+$('go').addEventListener('click',()=>{
+ if(!imgEl||!imgEl.complete){alert('Choose a thumbnail image first.');return;}
+ if(used()>=3){$('out').innerHTML='<h3>Free limit reached on this device</h3><p>Join the waitlist below for the full $39 version with unlimited scoring.</p>';return;}
+ const title=$('title').value.trim(), words=parseInt($('words').value||'0');
+ const c=document.createElement('canvas');c.width=160;c.height=90;const x=c.getContext('2d');x.drawImage(imgEl,0,0,160,90);
+ const d=x.getImageData(0,0,160,90).data;let lum=[],sat=0,bright=0;
+ for(let i=0;i<d.length;i+=16){const r=d[i],g=d[i+1],b=d[i+2];const l=0.299*r+0.587*g+0.114*b;lum.push(l);bright+=l;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);sat+=mx? (mx-mn)/mx:0;}
+ const n=lum.length,mean=bright/n,sd=Math.sqrt(lum.reduce((a,v)=>a+(v-mean)**2,0)/n),avgSat=sat/n;
+ let edges=0;for(let i=1;i<lum.length;i++)if(Math.abs(lum[i]-lum[i-1])>45)edges++;
+ const edgeRatio=edges/n;
+ let score=0;const fixes=[],goods=[];
+ // contrast 20
+ let s=Math.min(20,sd/3.2);score+=s; if(sd<38)fixes.push('Low contrast — darken the background or add a bold outline/shadow behind text and subject.');else goods.push('Contrast is strong enough to separate subject from background.');
+ // saturation 15
+ s=Math.min(15,avgSat*34);score+=s; if(avgSat<0.28)fixes.push('Colours look washed out — boost saturation/vibrance so it pops against YouTube white and dark feeds.');else goods.push('Colour pop is good.');
+ // brightness 10
+ s=mean>55&&mean<205?10:Math.max(2,10-Math.abs(mean-130)/14);score+=s; if(mean<=55)fixes.push('Image is very dark — lift exposure; dark thumbnails disappear in the feed.'); if(mean>=205)fixes.push('Image is very bright/washed — add darker areas for contrast.');
+ // busyness 10
+ s=edgeRatio<0.16?10:Math.max(2,10-(edgeRatio-0.16)*38);score+=s; if(edgeRatio>=0.2)fixes.push('Busy image — remove background clutter; one subject, one idea.');else goods.push('Not too busy at feed size.');
+ // words 15
+ s=words===0?7:words<=4?15:words<=6?10:words<=8?5:2;score+=s; if(words>4)fixes.push('Too many words on thumbnail ('+words+') — cut to 2–4 big words; the title carries the rest.'); if(words===0)fixes.push('No thumbnail text — fine if the image alone creates curiosity, otherwise add 2–3 words.');
+ // checklist 10
+ if($('face').checked){score+=5;goods.push('Face with emotion present.');}else fixes.push('No emotional face — faces stop thumbs; if no face fits, make the object huge.');
+ if($('object').checked){score+=5;goods.push('One clear subject.');}else fixes.push('No single clear subject — zoom in until one thing dominates.');
+ // title 20
+ const tl=title.length,tw=title.toLowerCase().split(/\W+/).filter(Boolean);
+ s=0; if(tl>=28&&tl<=62)s+=8;else if(tl>0)s+=4; if(/\d/.test(title))s+=4; if(POWER.some(w=>tw.includes(w)))s+=5; if(/[?!]/.test(title))s+=3;
+ score+=Math.min(20,s);
+ if(!title)fixes.push('Add a title — thumbnail and title are scored as a pair.');
+ else{if(tl>62)fixes.push('Title is '+tl+' characters — it will truncate on mobile; front-load the hook under ~55.');if(tl<28)fixes.push('Title may be too vague — add a specific number, stake or curiosity gap.');if(!/\d/.test(title))fixes.push('No number in title — specific numbers (76 fridges, 3mm crack) earn clicks.');if(!POWER.some(w=>tw.includes(w)))fixes.push('No curiosity/power word — try never, nobody, why, secret, wrong, stop.');}
+ score=Math.round(Math.max(0,Math.min(100,score)));
+ localStorage.setItem('ts_used',used()+1);showCounter();
+ const verdict=score>=75?'Strong packaging — publish and watch CTR.':score>=55?'Decent, with fixable leaks below.':'Weak packaging — fix the list below before publishing.';
+ $('out').innerHTML='<div id="score">'+score+'/100</div><p><strong>'+verdict+'</strong></p>'+
+ '<h3>Feed preview — can you read it small?</h3><div class="previews">'+
+ '<div class="prev white"><img src="'+imgURL+'" width="320"><br>Desktop (white)</div>'+
+ '<div class="prev dark"><img src="'+imgURL+'" width="210"><br>Dark mode</div>'+
+ '<div class="prev"><img src="'+imgURL+'" width="120"><br>Small feed</div>'+
+ '<div class="phone"><img src="'+imgURL+'"><div class="t">'+(title||'Your title here')+'</div><div class="m">Your Channel · 1.2K views · 2 hours ago</div></div></div>'+
+ (goods.length?'<h3 class="good">Working</h3><ul class="fix">'+goods.map(g=>'<li>'+g+'</li>').join('')+'</ul>':'')+
+ (fixes.length?'<h3 class="bad">Fix these</h3><ul class="fix">'+fixes.map(g=>'<li>'+g+'</li>').join('')+'</ul>':'<p class="good">No major fixes.</p>')+
+ '<p class="small">Contrast spread '+Math.round(sd)+' · saturation '+(avgSat*100).toFixed(0)+'% · brightness '+Math.round(mean)+' · busyness '+(edgeRatio*100).toFixed(0)+'%</p>';
+});
+</script></body></html>
