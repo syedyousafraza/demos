@@ -6,3 +6,4 @@
 - Claude Code QA Workflow Pack ($49 one-time): Not a prompt list. Working scripts, Playwright MCP config and evals that prove each skill works before you trust it. https://syedyousafraza.github.io/demos/claude-code-qa-pack/
 - QA Prompt Pack ($19 one-time): Copy, paste, fill in your requirement — get test cases, bug reports and test plans in minutes. Six prompts are free to read first. https://syedyousafraza.github.io/demos/qa-prompt-pack/
 - Notion QA Test Plan & Bug Tracker ($29 one-time): Built around a real sample product so you see exactly how it works, then swap in your own. Setup guide gets you running in about 10 minutes. https://syedyousafraza.github.io/demos/notion-qa-template/
+- Thumbnail + Title Scorer (free lite, full $39 in validation): Score YouTube thumbnail CTR readiness and title curiosity with a fix list. https://syedyousafraza.github.io/demos/thumbnail-scorer/
